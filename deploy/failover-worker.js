@@ -40,7 +40,28 @@ export default {
     }
 
     const fallbackUrl = new URL(request.url);
+    fallbackUrl.protocol = "https:";
     fallbackUrl.hostname = new URL(VERCEL_FALLBACK).hostname;
-    return fetch(new Request(fallbackUrl, request));
+    fallbackUrl.port = "";
+    // Seuls les en-têtes utiles à un site statique partent vers un tiers.
+    const headers = new Headers();
+    for (const name of ["accept", "accept-encoding", "accept-language", "if-none-match", "if-modified-since", "range", "user-agent"]) {
+      const value = request.headers.get(name);
+      if (value) headers.set(name, value);
+    }
+    try {
+      return await fetch(fallbackUrl, {
+        method: request.method,
+        headers,
+        // Comme avant : une redirection de Vercel (/pdf -> /pdf/) remonte au navigateur.
+        redirect: "manual",
+        signal: AbortSignal.timeout(ORIGIN_TIMEOUT_MS * 2),
+      });
+    } catch {
+      return new Response("Site momentanément indisponible.", {
+        status: 503,
+        headers: { "content-type": "text/plain; charset=utf-8", "retry-after": "60" },
+      });
+    }
   },
 };

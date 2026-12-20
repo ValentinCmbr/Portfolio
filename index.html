@@ -25,7 +25,7 @@
     <meta name="twitter:image" content="https://valentincombier.com/og-image.png" />
     <!-- frame-ancestors n'a d'effet qu'en en-tête HTTP (nginx, vercel.json) : en
          <meta>, le navigateur l'ignore et l'écrit en erreur dans la console. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; connect-src 'self'; font-src 'self' data: https://fonts.gstatic.com; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; connect-src 'self'; font-src 'self' data: https://fonts.gstatic.com; form-action 'self'; base-uri 'none'">
     <!-- name="referrer" : les navigateurs ignorent http-equiv="Referrer-Policy". -->
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="canonical" href="https://valentincombier.com/" />

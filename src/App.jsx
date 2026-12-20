@@ -17,6 +17,8 @@ function App() {
 
     useEffect(() => {
         if (!loading) return;
+        // load a pu partir entre l'initialiseur de useState et cet effet.
+        if (document.readyState === 'complete') { setLoading(false); return; }
         const done = () => setLoading(false);
         window.addEventListener('load', done, { once: true });
         return () => window.removeEventListener('load', done);

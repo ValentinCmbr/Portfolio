@@ -29,6 +29,8 @@ const CHOIX = [
 // Titre d'origine, lu une fois : afterprint ne se déclenche pas partout (iOS),
 // et le relire au clic suivant reprendrait le nom de la fic précédente.
 const TITRE_PAGE = document.title;
+// Fonction unique : sans afterprint (iOS), un nouveau clic ne cumule pas d'écouteur.
+const restaurerTitre = () => { document.title = TITRE_PAGE; };
 
 const REGLAGES_INITIAUX = { format: 'a4', taille: 'normal', police: 'serif', sauts: true, infos: true };
 
@@ -128,7 +130,7 @@ const Outil = () => {
     // Le navigateur propose le titre de la page comme nom du PDF.
     const imprimer = () => {
         document.title = fic.nomPdf || TITRE_PAGE;
-        window.addEventListener('afterprint', () => { document.title = TITRE_PAGE; }, { once: true });
+        window.addEventListener('afterprint', restaurerTitre, { once: true });
         window.print();
     };
 

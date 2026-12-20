@@ -27,6 +27,7 @@ test('validate refuse CR/LF dans les champs réinjectés en en-tête', () => {
     assert.ok(validate({ ...valid, name: 'a\u202eb' }));
     assert.ok(validate({ ...valid, name: 'a\u200bb' }));
     assert.ok(validate({ ...valid, name: 'a\u2066b' }));
+    assert.ok(validate({ ...valid, name: 'a\u0085Bcc: x@y.z' }), 'NEL, contrôle C1');
     assert.equal(validate({ ...valid, name: 'Élodie Müller' }), null);
     assert.equal(validate({ ...valid, message: 'ligne 1\nligne 2' }), null);
 });

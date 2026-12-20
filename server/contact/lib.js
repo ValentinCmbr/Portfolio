@@ -46,7 +46,7 @@ export const rateLimitKey = (raw) => {
 // U+2066-U+2069) sont refusés aussi : ils retourneraient ou masqueraient
 // l'affichage de l'objet dans le client mail.
 const hasControlChars = (value) =>
-    /[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e\u2066-\u2069]/.test(value);
+    /[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069]/.test(value);
 
 export const validate = (body) => {
     if (typeof body !== 'object' || body === null) return 'Requête invalide.';

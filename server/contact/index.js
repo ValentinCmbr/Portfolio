@@ -98,6 +98,16 @@ const pruneLastSeen = () => {
 };
 setInterval(pruneLastSeen, COOLDOWN_MS).unref();
 
+// Borne la mémoire face à des IP qui changent à chaque requête. La Map garde
+// l'ordre d'insertion : la première clé est la plus ancienne.
+const LAST_SEEN_MAX = 10_000;
+const rememberIp = (key, at) => {
+    lastSeen.delete(key);
+    if (lastSeen.size >= LAST_SEEN_MAX) pruneLastSeen();
+    if (lastSeen.size >= LAST_SEEN_MAX) lastSeen.delete(lastSeen.keys().next().value);
+    lastSeen.set(key, at);
+};
+
 // ---------------------------------------------------------------------------
 // Serveur
 // ---------------------------------------------------------------------------
@@ -199,7 +209,8 @@ const handleContact = async (req, res) => {
         smtpOk = true;
     } catch (err) {
         sendBudget.refund(token);
-        if (err.code === 'EAUTH') smtpOk = false;
+        // /health doit aussi tomber si le relais devient injoignable, pas seulement sur un mauvais mot de passe.
+        if (['EAUTH', 'ECONNECTION', 'ETIMEDOUT', 'ESOCKET', 'EDNS'].includes(err.code)) smtpOk = false;
         // code (EAUTH, ETIMEDOUT, EENVELOPE…) et réponse SMTP : sans eux, le
         // message seul ne dit pas si c'est le mot de passe, le réseau ou OVH.
         console.error('[contact] envoi impossible:', err.code, err.responseCode, err.command, err.message);
@@ -260,7 +271,7 @@ const route = async (req, res) => {
     // premier envoi est en cours. Si rien n'est parti, il est raccourci à
     // quelques secondes : une erreur de saisie ou une panne SMTP ne coûte pas
     // 5 minutes au visiteur, sans permettre d'enchaîner les envois.
-    lastSeen.set(key, Date.now());
+    rememberIp(key, Date.now());
     let keep = false;
     try {
         keep = await handleContact(req, res);
@@ -280,6 +291,11 @@ const server = http.createServer((req, res) => {
         if (!res.headersSent) send(res, 500, { error: 'Une erreur est survenue.' }, true);
     });
 });
+
+// Défauts Node : 60 s pour les en-têtes, 300 s pour la requête. Un body de
+// 16 Ko n'a besoin de rien de tel, et une connexion lente ne doit pas traîner.
+server.headersTimeout = 10_000;
+server.requestTimeout = 30_000;
 
 server.on('error', (err) => {
     console.error('[contact] erreur du serveur:', err.message);

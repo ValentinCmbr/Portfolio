@@ -16,7 +16,7 @@ import useInViewOnce from '../hooks/useInViewOnce';
 
 const SkillIcon = ({ icon: Icon, label }) => (
     <div className="d-flex flex-column align-items-center" style={{ width: '64px', gap: '6px' }}>
-        <Icon style={{ fontSize: '28px' }} />
+        <Icon style={{ fontSize: '28px' }} aria-hidden="true" />
         <span style={{ fontSize: '11px', color: 'var(--skills-label-color)', lineHeight: 1.2, textAlign: 'center' }}>{label}</span>
     </div>
 );

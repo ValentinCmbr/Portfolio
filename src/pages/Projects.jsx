@@ -11,35 +11,35 @@ const projects = [
         title: "Zenavia",
         description: "Site web pour le serveur Minecraft Zenavia — gestion de la boutique, classements et actualités.",
         techs: ["PHP", "Symfony", "Bootstrap"],
-        link: { href: "https://zenavia.net/", label: "Voir le site", icon: <FaExternalLinkAlt size={12} /> },
+        link: { href: "https://zenavia.net/", label: "Voir le site", icon: <FaExternalLinkAlt size={12} aria-hidden="true" /> },
     },
     {
-        logo: <FaDiscord size={42} style={ICON_STYLE} />,
+        logo: <FaDiscord size={42} style={ICON_STYLE} aria-hidden="true" />,
         title: "Bot Discord & site communautaire",
         description: "Bot et site web compagnon pour une communauté privée — mini-jeux, classements, tierlists, cartes à collectionner et rangs League of Legends via l'API Riot. Testé en CI et en production sur mon VPS.",
         techs: ["Node.js", "discord.js", "Express", "nginx"],
         link: null,
     },
     {
-        logo: <FaTicketAlt size={40} style={ICON_STYLE} />,
+        logo: <FaTicketAlt size={40} style={ICON_STYLE} aria-hidden="true" />,
         title: "Ticketing",
         description: "Application de gestion de tickets — API REST Symfony et Doctrine, interface React.",
         techs: ["React", "Symfony", "Doctrine", "Docker"],
         link: null,
     },
     {
-        logo: <FaRobot size={42} style={ICON_STYLE} />,
+        logo: <FaRobot size={42} style={ICON_STYLE} aria-hidden="true" />,
         title: "Skills Claude Code",
         description: "Marketplace de skills et plugins Claude Code que j'utilise au quotidien, relus un à un avant d'être ajoutés.",
         techs: ["Claude Code", "IA"],
-        link: { href: "https://github.com/ValentinCmbr/claude-skills", label: "Voir le code", icon: <FaGithub size={14} /> },
+        link: { href: "https://github.com/ValentinCmbr/claude-skills", label: "Voir le code", icon: <FaGithub size={14} aria-hidden="true" /> },
     },
     {
         logo: null,
         title: "Portfolio",
         description: "Mon portfolio personnel — conçu et développé de A à Z pour présenter mon parcours.",
         techs: ["React", "Vite", "Bootstrap"],
-        link: { href: "https://github.com/ValentinCmbr/Portfolio", label: "Voir le code", icon: <FaGithub size={14} /> },
+        link: { href: "https://github.com/ValentinCmbr/Portfolio", label: "Voir le code", icon: <FaGithub size={14} aria-hidden="true" /> },
     },
 ];
 
@@ -68,7 +68,7 @@ const Projects = () => {
                             <div className="card h-100 border-0 theme-card" style={{ backgroundColor: 'var(--card-bg)' }}>
                                 <div className="card-body d-flex flex-column p-4">
                                     <div className="mb-3" style={{ height: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                        {project.logo ?? <FaGithub size={42} style={{ color: 'var(--text)' }} />}
+                                        {project.logo ?? <FaGithub size={42} style={{ color: 'var(--text)' }} aria-hidden="true" />}
                                     </div>
                                     <h3 className="h5 fw-bold mb-2">{project.title}</h3>
                                     <p className="text-muted mb-3" style={{ fontSize: '0.9rem' }}>

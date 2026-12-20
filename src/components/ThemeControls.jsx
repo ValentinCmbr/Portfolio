@@ -38,7 +38,7 @@ const ThemeControls = () => {
                 aria-label="Thème sombre"
                 aria-pressed={dark}
             >
-                {dark ? <FaSun size={14} /> : <FaMoon size={14} />}
+                {dark ? <FaSun size={14} aria-hidden="true" /> : <FaMoon size={14} aria-hidden="true" />}
             </button>
         </div>
     );

@@ -44,7 +44,7 @@ const Home = () => {
                         style={{ color: 'var(--text)' }}
                         aria-label="LinkedIn de Valentin Combier"
                     >
-                        <FaLinkedin />
+                        <FaLinkedin aria-hidden="true" />
                     </a>
                     <a
                         href="https://github.com/ValentinCmbr"
@@ -54,7 +54,7 @@ const Home = () => {
                         style={{ color: 'var(--text)' }}
                         aria-label="GitHub de Valentin Combier"
                     >
-                        <FaGithub />
+                        <FaGithub aria-hidden="true" />
                     </a>
                 </div>
 

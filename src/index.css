@@ -1,5 +1,7 @@
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* Keep anchor-linked section headings clear of the fixed navbar. */
@@ -390,7 +392,11 @@ html[data-style="brutal"] .btn-outline-dark:hover {
 /* Bootstrap met outline: 0 et compte sur un box-shadow comme anneau de focus.
    Gradient et brutal remplacent ce box-shadow, et en sombre il est à 1.1:1 sur
    les cartes : le focus clavier était invisible. Contour pour tous les styles. */
-html .btn:focus-visible {
+html .btn:focus-visible,
+html .nav-link:focus-visible,
+html .navbar-toggler:focus-visible,
+html .form-control:focus-visible,
+html .theme-pill:focus-visible {
   outline: 3px solid var(--text);
   outline-offset: 3px;
 }

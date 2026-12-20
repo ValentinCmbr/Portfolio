@@ -71,10 +71,12 @@ function lienSur(href) {
 
 function imageSure(src) {
   if (!src) return null;
-  if (/^data:image\/(png|jpe?g|gif|webp);/i.test(src)) return src;
+  if (/^data:image\/(png|jpe?g|gif|webp);base64,/i.test(src)) return src;
   try {
     const url = new URL(src);
     if (url.protocol === 'http:') url.protocol = 'https:';
+    // Identifiants dans l'URL ou machine du visiteur : rien qu'une fic légitime demande.
+    if (url.username || url.password || /^(localhost|127\.|\[::1\]$)/i.test(url.hostname)) return null;
     return url.protocol === 'https:' ? url.href : null;
   } catch {
     return null;
@@ -97,10 +99,10 @@ function copierAttributs(source, cible, balise) {
 
   const id = source.getAttribute('id');
   if (id && ID_VALIDE.test(id)) cible.id = PREFIXE + id;
-  for (const nom of ['title', 'lang']) {
-    const valeur = source.getAttribute(nom);
-    if (valeur) cible.setAttribute(nom, valeur.slice(0, 200));
-  }
+  const titre = source.getAttribute('title');
+  if (titre) cible.setAttribute('title', titre.slice(0, 200));
+  const langue = source.getAttribute('lang');
+  if (langue && LANGUE_VALIDE.test(langue)) cible.setAttribute('lang', langue);
   const dir = source.getAttribute('dir');
   if (dir === 'ltr' || dir === 'rtl' || dir === 'auto') cible.setAttribute('dir', dir);
 

@@ -67,6 +67,24 @@ test('images distantes en attente dans data-src, images intégrées affichées',
   assert.ok(imgs.every((i) => i.getAttribute('referrerpolicy') === 'no-referrer'));
 });
 
+test('images : data: sans base64, identifiants et localhost refusés', () => {
+  const { div, imagesDistantes } = nettoyer(`
+    <img src="data:image/png;text/html,<b>x</b>">
+    <img src="https://user:pass@exemple.org/a.png">
+    <img src="http://localhost:8080/a.png">
+    <img src="http://127.0.0.1/a.png">
+    <img src="https://[::1]/a.png">`);
+  assert.equal(div.querySelectorAll('img').length, 0);
+  assert.equal(imagesDistantes, 0);
+});
+
+test('lang des éléments internes validé', () => {
+  const { div } = nettoyer(`<p lang="en-GB">a</p><p lang='fr" onmouseover=alert(1)'>b</p>`);
+  const [ok, piege] = div.querySelectorAll('p');
+  assert.equal(ok.getAttribute('lang'), 'en-GB');
+  assert.equal(piege.hasAttribute('lang'), false);
+});
+
 test('id et classes préfixés, les autres attributs ignorés', () => {
   const { div } = nettoyer('<div id="chapters" class="d-none userstuff" name="x" data-x="1" align="center"><p>t</p></div>');
   const el = div.firstElementChild;

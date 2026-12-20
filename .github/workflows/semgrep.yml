@@ -19,9 +19,9 @@ jobs:
     # L'image officielle embarque semgrep-core, ce qui évite d'installer
     # Python et ses dépendances à chaque exécution.
     container:
-      image: semgrep/semgrep
+      image: semgrep/semgrep:1.190.0@sha256:7addb2e70ff1a67e571b3b5ace219c6148b3cb0ba533008a6e1cf5d6ef164402
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       # --error : le job échoue si une règle matche.
       # --metrics=off : aucune remontée de télémétrie vers semgrep.dev.
